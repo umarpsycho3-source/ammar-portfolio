@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  clientName  String?
+  goal        String?
+  description String?
+  designStory String?
+  
+  // Stored as comma-separated or JSON strings for SQLite simplicity
+  tools       String?
+  colors      String?
+  
+  // Image paths
+  coverImage  String?
+  gallery     String?  // Array of image paths stored as JSON string
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  projectType String?
+  budget      String?
+  message     String
+  status      String   @default("New")
+  
+  createdAt   DateTime @default(now())
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  clientName  String
+  review      String
+  
+  createdAt   DateTime @default(now())
+}
